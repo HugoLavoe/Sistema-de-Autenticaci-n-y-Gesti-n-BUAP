@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería de Imágenes</title>
+    <link rel="stylesheet" href="../principal/menu.css">
+</head>
+<body>
+    <button class="boton" onclick="menu.mostrarMenu()">Mostrar Menú</button>
+
+    <div class="galeria">
+        <!-- Botones para mostrar las previsualizaciones -->
+        <button class="boton" onmouseover="galeria.mostrarPrevisualizacion('../imagenes/1.png')" onclick="window.location.href = 'fracciones.html'">¿Que son las fracciones?</button>
+        <button class="boton" onmouseover="galeria.mostrarPrevisualizacion('../imagenes/3.png')" onclick="window.location.href = 'suma.html'">Suma </button>
+        <button class="boton" onmouseover="galeria.mostrarPrevisualizacion('../imagenes/2.png')" onclick="window.location.href = 'resta.html'">Resta </button>
+        <button class="boton" onmouseover="galeria.mostrarPrevisualizacion('../imagenes/4.png')" onclick="window.location.href = 'multiplicacion.html'">Multiplicacion </button>
+        <button class="boton" onmouseover="galeria.mostrarPrevisualizacion('../imagenes/5.png')" onclick="window.location.href = 'division.html'">Division </button>
+
+       
+
+        <!-- Previsualización de las imágenes -->
+        <div class="previsualizacion" id="previsualizacion">
+            <img src="" alt="Previsualización">
+        </div>
+    </div>
+
+    <!-- Reproductores de video de YouTube debajo de los botones -->
+    <div class="galeria">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/ABwEzlRSm_4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/-ytm1uOGOXk" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/RNtvQitNbLk" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/6YLXMpWVsvI" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+
+    <div class="menu-flotante" id="menu-flotante">
+        <button class="opcion" onclick="menu.irASuma()">Portada</button>
+        <button class="opcion" onclick="menu.irAResta()">Cuenta</button>
+        <button class="opcion" onclick="menu.irAMultiplicacion()">Contacto</button>
+        <button class="opcion" onclick="menu.irADivision()">Fuentes</button>
+    </div>
+    <footer>
+        <!-- Contenido del pie de página (footer) -->
+        <button  id="cerrarSesion" class="boton-cerrar-sesion">Cerrar sesión</button>
+    </footer>
+    <script>
+        class GaleriaImagenes {
+            constructor() {
+                this.previsualizacion = document.querySelector('.previsualizacion');
+                this.previsualizacionImagen = document.querySelector('.previsualizacion img');
+                this.iniciarEscuchadores();
+            }
+
+            iniciarEscuchadores() {
+                document.querySelectorAll('.boton').forEach(boton => {
+                    boton.addEventListener('mouseout', () => {
+                        this.previsualizacion.classList.remove('mostrando');
+                    });
+                });
+            }
+
+            mostrarPrevisualizacion(urlImagen) {
+                this.previsualizacionImagen.src = urlImagen;
+                this.previsualizacion.classList.add('mostrando');
+            }
+        }
+
+        const galeria = new GaleriaImagenes();
+
+        class Menu {
+            mostrarMenu() {
+                const menuFlotante = document.getElementById('menu-flotante');
+                menuFlotante.style.display = 'block';
+            }
+
+            irASuma() {
+                window.location.href = '../principal/portada.html';
+            }
+
+            irAResta() {
+                window.location.href = '../principal/perfil.php';
+            }
+
+            irAMultiplicacion() {
+                window.location.href = '../principal/ayuda.html';
+            }
+
+            irADivision() {
+                window.location.href = '../principal/fuentes.html';
+            }
+
+        }
+
+        const menu = new Menu();
+
+        document.getElementById("cerrarSesion").addEventListener("click", function() {
+            // Abrir la página de inicio de sesión en una nueva ventana
+            var nuevaVentana = window.open("../index.html", "_blank");
+        
+            // Cerrar la ventana actual
+            window.close();
+        
+            // Deshabilitar temporalmente el botón de retroceso del navegador
+            history.pushState(null, document.title, window.location.href);
+            window.addEventListener('popstate', function(event) {
+                history.pushState(null, document.title, window.location.href);
+            });
+        });
+        
+        
+    </script>
+</body>
+</html>

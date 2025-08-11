@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fracciones</title>
+    <style>
+        img {
+            border: 2px solid transparent;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        img:hover {
+            border-color: black;
+        }
+        body {
+            background-image: url('../imagenes/descarga.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh; /* Ajusta la altura del fondo al tamaño de la ventana */
+            margin: 0;
+            padding: 0;
+        }
+        .boton {
+            margin: 10px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .boton:hover {
+            background-color: #0056b3;
+        }
+        h1{
+            color: #fff;
+        
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Selecciona la fracción correcta:</h1>
+    <div id="fraccion" style=" color: #fff;font-family: Arial, sans-serif;"></div>
+    <div id="opciones" style=" color: #fff;font-family: Arial, sans-serif;"></div>
+    <button class="boton" onclick="iniciarEjercicios()">Comenzar Ejercicios</button>
+    <div id="resultado" style=" color: #fff ;font-family: Arial, sans-serif;"></div>
+
+    <script>
+        var respuestasCorrectas = 0;
+        var ejerciciosRealizados = 0;
+
+        function generarFraccion() {
+            var numerador = Math.floor(Math.random() * 10) + 1;
+            var denominador = Math.floor(Math.random() * 10) + 1;
+            return [numerador, denominador];
+        }
+
+        function generarOpcionesRespuesta(fraccionCorrecta) {
+            var opciones = [fraccionCorrecta.slice()];
+
+            while (opciones.length < 4) {
+                var fraccion = generarFraccion();
+                if (!opciones.some(opcion => opcion[0] === fraccion[0] && opcion[1] === fraccion[1])) {
+                    opciones.push(fraccion);
+                }
+            }
+
+            opciones.sort(() => Math.random() - 0.5);
+            return opciones;
+        }
+
+        function mostrarFraccion(fraccion) {
+            var fraccionHTML = fraccion[0] + "/" + fraccion[1];
+            document.getElementById("fraccion").innerHTML = "La fracción es: " + fraccionHTML;
+        }
+
+        function mostrarOpciones(opciones) {
+            var opcionesHTML = "";
+            opciones.forEach(function(opcion, index) {
+                var chdParam = opcion[0] + ',' + (opcion[1] - opcion[0]);
+                opcionesHTML += '<img src="https://chart.googleapis.com/chart?chs=200x200&cht=p&chd=t:' + chdParam + '&chl=' + opcion[0] + '/' + opcion[1] + '" alt="' + opcion[0] + '/' + opcion[1] + '" onclick="verificarRespuesta(' + JSON.stringify(opcion) + ')">';
+            });
+            document.getElementById("opciones").innerHTML = opcionesHTML;
+        }
+
+        function verificarRespuesta(fraccionSeleccionada) {
+            ejerciciosRealizados++;
+            if (fraccionSeleccionada[0] === fraccionCorrecta[0] && fraccionSeleccionada[1] === fraccionCorrecta[1]) {
+                respuestasCorrectas++;
+            }
+            if (ejerciciosRealizados < 5) {
+                nuevaPregunta();
+            } else {
+                mostrarResultado();
+            }
+        }
+
+        function nuevaPregunta() {
+            fraccionCorrecta = generarFraccion();
+            opciones = generarOpcionesRespuesta(fraccionCorrecta);
+            mostrarFraccion(fraccionCorrecta);
+            mostrarOpciones(opciones);
+        }
+
+        function iniciarEjercicios() {
+            ejerciciosRealizados = 0;
+            respuestasCorrectas = 0;
+            nuevaPregunta();
+            document.getElementById("resultado").style.display = "none";
+        }
+
+        function mostrarResultado() {
+            document.getElementById("resultado").innerHTML = "Respuestas correctas: " + respuestasCorrectas + " de 5.";
+            document.getElementById("resultado").style.display = "block";
+        }
+    </script>
+    <button class="boton"onclick="window.location.href = 'menudinamico.html'">Ir a menu</button>
+</body>
+</html>

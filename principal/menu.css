@@ -1,0 +1,111 @@
+.boton-cerrar-sesion {
+position: fixed;
+top: 20px; /* Puedes ajustar la distancia desde la parte superior */
+right: 20px; /* Puedes ajustar la distancia desde el borde derecho */
+padding: 10px 20px;
+background-color: #dc3545; /* Color de fondo */
+color: white; /* Color del texto */
+border: none;
+border-radius: 5px;
+cursor: pointer;
+z-index: 999; /* Asegura que esté por encima de otros elementos */
+}
+
+.boton-cerrar-sesion:hover {
+background-color: #c82333; /* Cambia el color al pasar el mouse */
+}
+/* Estilos para el galería y los botones */
+.galeria {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.boton {
+    margin: 10px;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.boton:hover {
+    background-color: #0056b3;
+}
+
+/* Estilos para la previsualización */
+.previsualizacion {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 90%;
+    max-height: 90%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    background-color: #000;
+    z-index: 999;
+    display: none;
+}
+
+.previsualizacion img {
+    width: 100%;
+    height: auto;
+    max-height: 80vh; /* Ajusta la altura máxima para evitar que la previsualización sea demasiado grande */
+    object-fit: contain;
+}
+
+.mostrando {
+    display: block;
+}
+
+/* Estilo para el menú flotante */
+.menu-flotante {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    z-index: 1000;
+    display: none;
+}
+
+.opcion {
+    display: block;
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.opcion:hover {
+    background-color: #0056b3;
+}
+body {
+    background-image: url('../fondos/menu.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh; /* Ajusta la altura del fondo al tamaño de la ventana */
+    margin: 0;
+    padding: 0;
+}
+.galeria iframe {
+margin-right: 20px; /* Agrega un espacio horizontal de 20px entre cada iframe */
+}
+.galeria iframe {
+margin-right: 20px; /* Agrega un espacio horizontal de 20px entre cada iframe */
+}
+.galeria iframe {
+margin-bottom: 30px; /* Agrega un espacio de 30px entre cada iframe */
+}

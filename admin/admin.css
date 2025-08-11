@@ -1,0 +1,85 @@
+.boton-cerrar-sesion {
+    position: fixed;
+    top: 20px; /* Puedes ajustar la distancia desde la parte superior */
+    right: 20px; /* Puedes ajustar la distancia desde el borde derecho */
+    padding: 10px 20px;
+    background-color: #dc3545; /* Color de fondo */
+    color: white; /* Color del texto */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 999; /* Asegura que esté por encima de otros elementos */
+    }
+    
+    .boton-cerrar-sesion:hover {
+    background-color: #c82333; /* Cambia el color al pasar el mouse */
+    }
+    body {
+        background-image: url('../fondos/Imagen3.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        height: 100vh; /* Ajusta la altura del fondo al tamaño de la ventana */
+        margin: 0;
+    }
+    #btn_consultar {
+        padding: 10px 20px;
+        background-color:#5a63e7; /* Color de fondo */
+        color: white; /* Color del texto */
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        z-index: 999; /* Asegura que esté por encima de otros elementos */
+    }
+    #btn_consultar:hover {
+        background-color: #6ca5fb; /* Cambia el color al pasar el mouse */
+    }
+    /* Estilos generales para la tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+/* Estilos para las celdas de encabezado */
+th {
+    background-color: #4682b4; /* Color de fondo */
+    color: white; /* Color del texto */
+    font-weight: bold;
+    padding: 10px;
+    text-align: left;
+}
+
+/* Estilos alternos para filas */
+tr:nth-child(even) {
+    background-color: #f2f2f2; /* Color de fondo */
+}
+
+/* Estilos para las celdas de datos */
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd; /* Borde inferior */
+}
+
+/* Estilos para la celda de encabezado de la primera columna */
+th:first-child {
+    border-top-left-radius: 5px;
+}
+
+/* Estilos para la celda de encabezado de la última columna */
+th:last-child {
+    border-top-right-radius: 5px;
+}
+
+/* Estilos para la celda de datos de la primera columna */
+td:first-child {
+    border-bottom-left-radius: 5px;
+}
+
+/* Estilos para la celda de datos de la última columna */
+td:last-child {
+    border-bottom-right-radius: 5px;
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+ <title>Formularios</title> 
+ <script src="../jquery-3.6.0.min.js"> </script>
+ <script src="../admin/funciones1.js">   </script>
+ <link rel="stylesheet" href="../admin/admin.css">
+</head> 
+<body>
+        <h3>Hola Administrador</h3>
+<section>
+        <H3>Usuarios registrados</H3>
+                <div id="consultar" class="container">
+                        <form id="consultarr" name="consultarr" method="post">
+                    <center><input id="btn_consultar" type="button" name="btn_consultar" 
+                value="Consultar"></center><br/>       
+        </form>
+</div>
+</section>
+<button  id="cerrarSesion" class="boton-cerrar-sesion">Cerrar sesion</button>
+<script>
+        document.getElementById("cerrarSesion").addEventListener("click", function() {
+                // Abrir la página de inicio de sesión en una nueva ventana
+                var nuevaVentana = window.open("../index.html", "_blank");
+            
+                // Cerrar la ventana actual
+                window.close();
+            
+                // Deshabilitar temporalmente el botón de retroceso del navegador
+                history.pushState(null, document.title, window.location.href);
+                window.addEventListener('popstate', function(event) {
+                    history.pushState(null, document.title, window.location.href);
+                });
+            });
+</script>
+</body> 
+</html>
